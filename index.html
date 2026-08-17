@@ -185,13 +185,63 @@ nav.scrolled {
 .nav-links a:hover { color: var(--accent); }
 .nav-right { display: flex; gap: 12px; align-items: center; }
 
-.btn-theme {
-  width: 38px; height: 38px; border-radius: 50%;
-  background: var(--glass); border: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px; transition: 0.3s; cursor: pointer;
+.theme-toggle {
+  width: 56px;
+  height: 30px;
+  border-radius: 100px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.4s ease;
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
 }
-.btn-theme:hover { border-color: var(--accent); }
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+.theme-toggle .toggle-thumb {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  top: 2px;
+  left: 3px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(0);
+}
+body.dark .theme-toggle .toggle-thumb {
+  transform: translateX(26px);
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.5);
+}
+.theme-toggle .toggle-icon-sun,
+.theme-toggle .toggle-icon-moon {
+  position: absolute;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  color: #fff;
+}
+.theme-toggle .toggle-icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+.theme-toggle .toggle-icon-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+body.dark .theme-toggle .toggle-icon-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+body.dark .theme-toggle .toggle-icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
 
 .btn-nav {
   background: var(--accent); color: #fff;
@@ -644,7 +694,24 @@ nav.scrolled {
   .pill { padding: 4px 10px; font-size: 10px; }
   .edu-card { padding: 14px 16px; border-radius: 0 12px 12px 0; }
   .lang-item { padding: 10px 14px; }
-  .btn-theme { width: 30px; height: 30px; font-size: 13px; }
+  .theme-toggle {
+    width: 48px;
+    height: 26px;
+  }
+  .theme-toggle .toggle-thumb {
+    width: 20px;
+    height: 20px;
+    top: 2px;
+    left: 3px;
+  }
+  body.dark .theme-toggle .toggle-thumb {
+    transform: translateX(22px);
+  }
+  .theme-toggle .toggle-icon-sun,
+  .theme-toggle .toggle-icon-moon {
+    width: 12px;
+    height: 12px;
+  }
   .btn-nav { padding: 6px 14px; font-size: 10px; }
   #navbar { padding: 12px 0; }
   #mobileNav { top: 46px; padding: 12px 16px; }
@@ -691,7 +758,17 @@ nav.scrolled {
       <a href="#contact">Contact</a>
     </div>
     <div class="nav-right">
-      <button id="themeToggle" class="btn-theme" aria-label="Toggle theme">🌓</button>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <span class="toggle-thumb">
+          <svg class="toggle-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="toggle-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+      </button>
       <a href="mailto:walterchurchil58@gmail.com" class="btn-nav">EMAIL ME</a>
     </div>
   </div>
@@ -857,22 +934,27 @@ nav.scrolled {
     <h2 class="reveal">Projects</h2>
     <div class="projects-grid">
       <div class="card project-card reveal">
-        <div class="project-icon">🛒</div>
+        
         <h4>Online Grocery Store System</h4>
         <p class="eyebrow">E-Commerce |University Third Year Project</p>
         <p class="project-desc">Developed a complete online grocery store system covering the full e-commerce cycle during University -third year project. Features include product catalog, cart management, checkout flow, and order tracking.</p>
       </div>
       <div class="card project-card reveal">
-        <div class="project-icon">🎵</div>
+      
         <h4>Panna Music Company Website</h4>
         <p class="eyebrow">React | Responsive Design</p>
         <p class="project-desc">Developed a responsive, modern website for Panna Music Company (PMC) in Eldoret. Built with React, featuring dynamic category rendering, product listings, and smooth mobile-first user flow.</p>
       </div>
       <div class="card project-card reveal">
-        <div class="project-icon">📦</div>
+  
         <h4>Inventory Management System</h4>
         <p class="eyebrow">Laravel | Business Solutions</p>
         <p class="project-desc">Developed a complete inventory management system for Amazons Network. Streamlines stock tracking, order processing, and reporting to improve operational efficiency and workflow automation.</p>
+      </div>
+      <div class="card project-card reveal">
+        <h4>Agent Referral Program System</h4>
+        <p class="eyebrow">Go | Vue | PostgreSQL</p>
+        <p class="project-desc">Designed a complete referral program system for Amazons Networks with agents referring services including water, gas delivery, and home WiFi installations. Built a comprehensive dashboard for system management and administration, integrating multiple payment methods and wallets for every agent type with automated payment on successful referrals.</p>
       </div>
     </div>
   </section>
@@ -1065,7 +1147,6 @@ document.querySelectorAll('.magnetic').forEach(el => {
 const themeToggle = document.getElementById('themeToggle');
 themeToggle.addEventListener('click', () => {
   document.body.classList.toggle('dark');
-  themeToggle.innerHTML = document.body.classList.contains('dark') ? '☀️' : '🌓';
 });
 
 window.addEventListener('scroll', () => {
