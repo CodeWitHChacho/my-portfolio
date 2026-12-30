@@ -735,6 +735,23 @@ body.dark .theme-toggle .toggle-icon-moon {
   .project-card { padding: 16px; }
 }
 </style>
+<style>
+section { padding: 36px 0; scroll-margin-top: 70px; }
+.hero-grid { min-height: 0; padding-top: 90px; }
+.projects-grid { grid-template-columns: repeat(6, 1fr); }
+.project-card { grid-column: span 3; display: flex; flex-direction: column; align-items: flex-start; }
+.project-card:nth-child(-n+3) { grid-column: span 2; }
+.visit { margin-top: auto; padding-top: 12px; color: var(--accent); font-size: 13px; font-weight: 700; }
+.node-wrap { position: relative; width: 100%; max-width: 420px; margin: 0 auto; padding: 40px 50px; }
+.node-wrap > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.node-wrap path { stroke: var(--accent); stroke-width: 1.5; fill: none; stroke-dasharray: 5 7; vector-effect: non-scaling-stroke; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.node { position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 100px; background: var(--bg); border: 1px solid var(--accent); color: var(--text); font-size: 12px; font-weight: 600; text-decoration: none; box-shadow: 0 0 24px var(--accent-soft); white-space: nowrap; }
+.node::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.n1 { left: 0; top: 8%; } .n2 { right: 0; top: 44%; } .n3 { left: 2%; bottom: 7%; }
+@media (max-width: 860px) { .project-card, .project-card:nth-child(-n+3) { grid-column: span 6; } }
+@media (prefers-reduced-motion: reduce) { .node-wrap path { animation: none; } }
+</style>
 </head>
 <body>
 
@@ -803,8 +820,16 @@ body.dark .theme-toggle .toggle-icon-moon {
           <a href="#skills" class="btn btn-secondary magnetic">Technical Skills</a>
         </div>
       </div>
-      <div class="photo-area reveal">
+      <div class="node-wrap">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 50 L12 14 M50 50 L90 46 M50 50 L18 88"/>
+        </svg>
+        <div class="photo-area reveal">
         <img src="profile.png" alt="Churchil Walter Okello - Graduation Photo">
+      </div>
+        <a class="node n1 magnetic" href="#p-amazons">Amazons Network</a>
+        <a class="node n2 magnetic" href="#p-bizz">BizzNext</a>
+        <a class="node n3 magnetic" href="#p-kwetu">Kwetu Market</a>
       </div>
     </div>
   </section>
@@ -830,6 +855,9 @@ body.dark .theme-toggle .toggle-icon-moon {
         <h4>Backend & Database</h4>
         <div class="skill-tags">
           <span class="pill">PHP</span>
+          <span class="pill">NestJS</span>
+          <span class="pill">PostgreSQL</span>
+          <span class="pill">Go</span>
           <span class="pill">Node.js</span>
           <span class="pill">MySQL</span>
           <span class="pill">SQL</span>
@@ -886,16 +914,13 @@ body.dark .theme-toggle .toggle-icon-moon {
     <h2 class="reveal">Work Experience</h2>
     <div class="timeline">
       <div class="timeline-item reveal">
-        <div class="timeline-title">Front End Developer</div>
-        <div class="timeline-meta">Amazon Networks | 05/2026 — Present</div>
+        <div class="timeline-title">Full-Stack Developer</div>
+        <div class="timeline-meta">Amazons Network | 05/2026 — Present</div>
         <div class="timeline-desc">
           <ul>
-            <li>Developed user-friendly interfaces using HTML, CSS, and JavaScript to enhance website functionality.</li>
-            <li>Collaborated with back-end developers to integrate APIs for seamless data transfer.</li>
-            <li>Conducted cross-browser testing to ensure consistent performance across multiple platforms.</li>
-            <li>Assisted in troubleshooting and debugging code issues to improve application stability.</li>
-            <li>Contributing to internal business systems for improved operational efficiency and workflow automation.</li>
-            <li>Conducting testing and quality assurance to ensure software meets organizational requirements.</li>
+            <li>Build and maintain the company website and the CMS that runs it.</li>
+            <li>Turned website installation enquiries into a tracked workflow, from request to installation team.</li>
+            <li>Give staff control of website content, with live preview and version history, without needing a developer.</li>
           </ul>
         </div>
       </div>
@@ -933,6 +958,24 @@ body.dark .theme-toggle .toggle-icon-moon {
   <section id="projects" class="wrap">
     <h2 class="reveal">Projects</h2>
     <div class="projects-grid">
+      <div class="card project-card reveal" id="p-amazons">
+        <h4>Amazons Network Website & CMS</h4>
+        <p class="eyebrow">React | Laravel | Vue | PostgreSQL</p>
+        <p class="project-desc">The official website of a fibre internet provider, run from a custom CMS with live preview, version history, installation request tracking and a blog.</p>
+        <a class="visit" href="https://amazonsnetwork.co.ke" target="_blank" rel="noopener">Visit site</a>
+      </div>
+      <div class="card project-card reveal" id="p-bizz">
+        <h4>BizzNext</h4>
+        <p class="eyebrow">NestJS | Vue | PostGIS | M-Pesa</p>
+        <p class="project-desc">Find shops, salons and services nearby, see what they posted today, and call or WhatsApp them in one tap.</p>
+        <a class="visit" href="https://bizznext.nimo.co.ke" target="_blank" rel="noopener">Visit site</a>
+      </div>
+      <div class="card project-card reveal" id="p-kwetu">
+        <h4>Kwetu Market</h4>
+        <p class="eyebrow">Laravel | Vue | PostgreSQL</p>
+        <p class="project-desc">Connects smallholder farms to household kitchens, with ordering, courier delivery and stock traced to each batch.</p>
+        <a class="visit" href="https://kwetu-market.nimo.co.ke" target="_blank" rel="noopener">Visit site</a>
+      </div>
       <div class="card project-card reveal">
         
         <h4>Online Grocery Store System</h4>
@@ -1030,7 +1073,7 @@ body.dark .theme-toggle .toggle-icon-moon {
           <span>walterchurchil58@gmail.com</span>
         </div>
       </a>
-      <a href="https://github.com" target="_blank" class="contact-card card reveal magnetic">
+      <a href="https://github.com/churchil" target="_blank" class="contact-card card reveal magnetic">
         <div class="contact-icon">💻</div>
         <div>
           <strong>GitHub</strong>
